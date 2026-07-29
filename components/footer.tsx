@@ -1,18 +1,25 @@
 import { Container } from "./ui";
 import { Logo } from "./icons";
+import { SUPPORT_EMAIL, ORG_INQUIRY_EMAIL } from "@/lib/site";
 
-const groups = [
+/** 실제로 이동 가능한 대상만 링크한다(죽은 href="#" 제거). */
+const groups: { title: string; links: { label: string; href: string }[] }[] = [
   {
-    title: "서비스",
-    links: ["비대면 진료", "예약/대기", "처방·서류", "간편결제"],
+    title: "제품",
+    links: [
+      { label: "기능", href: "#features" },
+      { label: "이용 방법", href: "#how" },
+      { label: "보안", href: "#security" },
+      { label: "자주 묻는 질문", href: "#faq" },
+    ],
   },
   {
-    title: "회사",
-    links: ["소개", "채용", "블로그", "문의하기"],
-  },
-  {
-    title: "정책",
-    links: ["이용약관", "개인정보처리방침", "보안", "의료광고 심의"],
+    title: "지원",
+    links: [
+      { label: "고객 문의", href: `mailto:${SUPPORT_EMAIL}` },
+      { label: "의료기관 제휴", href: `mailto:${ORG_INQUIRY_EMAIL}` },
+      { label: "시작하기", href: "#cta" },
+    ],
   },
 ];
 
@@ -20,7 +27,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
       <Container className="py-14">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.8fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-[14px] leading-7 text-muted">
@@ -35,12 +42,12 @@ export function Footer() {
               </div>
               <ul className="mt-4 space-y-3">
                 {g.links.map((l) => (
-                  <li key={l}>
+                  <li key={l.label}>
                     <a
-                      href="#"
+                      href={l.href}
                       className="text-[15px] text-muted transition-colors hover:text-content"
                     >
-                      {l}
+                      {l.label}
                     </a>
                   </li>
                 ))}

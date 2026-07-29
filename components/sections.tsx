@@ -1,4 +1,5 @@
 import { Container, Section, Card, Button } from "./ui";
+import { AppCta } from "./AppCta";
 import {
   Video,
   Calendar,
@@ -286,23 +287,8 @@ export function Cta() {
             <p className="mx-auto mt-4 max-w-lg text-[16px] leading-7 text-white/80 md:text-[18px]">
               앱을 열고 본인확인 한 번이면 준비 끝. 첫 상담은 무료입니다.
             </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Button
-                href="#"
-                size="lg"
-                className="bg-white !text-primary-700 hover:bg-white hover:!text-primary-800"
-              >
-                앱 다운로드
-                <ArrowRight className="h-[18px] w-[18px]" />
-              </Button>
-              <Button
-                href="#"
-                size="lg"
-                variant="ghost"
-                className="!text-white ring-1 ring-inset ring-white/30 hover:bg-white/10"
-              >
-                의료기관으로 시작
-              </Button>
+            <div className="mt-9">
+              <AppCta tone="onDark" />
             </div>
           </div>
         </div>
