@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PreRegister } from "./PreRegister";
+import { QrCode } from "./QrCode";
 import { useDevice } from "@/lib/useDevice";
 import { track } from "@/lib/analytics";
 import { APP_LAUNCHED, IOS_APP_URL, ANDROID_APP_URL } from "@/lib/site";
@@ -32,6 +33,12 @@ export function AppCta({ tone = "default" }: { tone?: Tone }) {
   const device = useDevice();
   const [preOpen, setPreOpen] = useState(false);
   const [preRole, setPreRole] = useState<"patient" | "org">("patient");
+
+  // 데스크톱 방문자가 휴대폰으로 스캔하도록 QR 값을 준비(출시 전엔 현재 사이트 URL).
+  const [qrValue, setQrValue] = useState("");
+  useEffect(() => {
+    setQrValue(APP_LAUNCHED ? IOS_APP_URL || ANDROID_APP_URL : window.location.href);
+  }, []);
 
   const openPre = (role: "patient" | "org") => {
     setPreRole(role);
@@ -85,6 +92,13 @@ export function AppCta({ tone = "default" }: { tone?: Tone }) {
           의료기관으로 시작
         </button>
       </div>
+
+      {/* 데스크톱: 휴대폰으로 스캔 유도 QR */}
+      {device === "desktop" && qrValue ? (
+        <div className="mt-8 flex justify-center">
+          <QrCode value={qrValue} size={124} label="휴대폰으로 스캔" />
+        </div>
+      ) : null}
 
       <PreRegister open={preOpen} onClose={() => setPreOpen(false)} defaultRole={preRole} />
     </>
