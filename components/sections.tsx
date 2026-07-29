@@ -211,6 +211,46 @@ export function Security() {
             </div>
           </div>
         </div>
+
+        {/* 데이터 수명주기 — "어떤 데이터가 언제 삭제되는지"를 구체적으로 */}
+        <div className="mt-14">
+          <h3 className="text-[20px] font-bold text-content md:text-[24px]">
+            어떤 데이터가, 언제 삭제되나요
+          </h3>
+          <p className="mt-2 max-w-2xl text-[15px] leading-7 text-muted">
+            보관은 최소한으로, 파기는 명확하게. 아래는 MediView 의 데이터 보관·삭제 정책이며,
+            법정 보존 의무가 있는 항목은 관련 법령이 정한 기간 동안만 보관합니다.
+          </p>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+            <table className="w-full min-w-[520px] text-left text-[14px]">
+              <thead className="bg-surface-2 text-[13px] font-semibold text-muted">
+                <tr>
+                  <th className="px-5 py-3">데이터</th>
+                  <th className="px-5 py-3">보관 기간</th>
+                  <th className="px-5 py-3">삭제 시점</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {[
+                  ["문진·상담 임시 데이터", "진료 종료 시까지", "진료 완료 후 30일 내 파기"],
+                  ["본인확인(KYC) 정보", "목적 달성 시까지", "확인 완료 후 지체 없이 파기(법정 보관분 제외)"],
+                  ["진료기록·처방", "관련 법령상 보존 기간", "보존 기간 경과 후 즉시 파기"],
+                  ["결제·정산 기록", "전자상거래법상 5년", "보존 기간 경과 후 파기"],
+                  ["계정 정보", "이용 기간 동안", "탈퇴 후 30일 내 완전 삭제"],
+                ].map((row) => (
+                  <tr key={row[0]} className="bg-surface">
+                    <td className="px-5 py-3.5 font-semibold text-content">{row[0]}</td>
+                    <td className="px-5 py-3.5 text-muted">{row[1]}</td>
+                    <td className="px-5 py-3.5 text-muted">{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-[13px] text-subtle">
+            정확한 항목·기간은 개인정보처리방침을 따르며, 변경 시 사전 고지합니다.
+          </p>
+        </div>
       </Container>
     </Section>
   );
