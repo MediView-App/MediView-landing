@@ -8,6 +8,7 @@ import {
   Faq,
   Cta,
 } from "@/components/sections";
+import { LiveConnect } from "@/components/LiveConnect";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         <Stats />
         <Features />
         <HowItWorks />
+        <LiveConnect />
         <Security />
         <Faq />
         <Cta />

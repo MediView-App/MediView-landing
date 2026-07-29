@@ -7,6 +7,7 @@ import { Logo, Sun, Moon } from "./icons";
 const links = [
   { href: "#features", label: "기능" },
   { href: "#how", label: "이용 방법" },
+  { href: "#live", label: "연결 데모" },
   { href: "#security", label: "보안" },
   { href: "#faq", label: "FAQ" },
 ];
